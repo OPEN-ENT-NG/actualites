@@ -29,16 +29,16 @@ Déclarer l'application dans la liste :
 
 <pre>
     {
-      "name": "net.atos~actualites~0.4-SNAPSHOT",
+      "name": "net.atos~actualites~${actualitesVersion}",
       "config": {
         "main" : "net.atos.entng.actualites.Actualites",
         "port" : 8022,
 		"sql" : true,
         "mongodb" : true,
-        "neo4j" : false,
         "app-name" : "Actualites",
         "app-address" : "/actualites",
         "app-icon" : "actualites-large",
+        "app-type" : "END_USER",
         "host": "${host}",
         "ssl" : $ssl,
         "auto-redeploy": false,
@@ -51,25 +51,9 @@ Déclarer l'application dans la liste :
     }
 </pre>
 
-Associer une route d'entée à la configuration du module proxy intégré (`"name": "net.atos~actualites~0.4-SNAPSHOT"`) :
+Il n'y a plus de route à déclarer : dans le springboard, Traefik envoie `/actualites` au module, que vertx-service-launcher enregistre automatiquement (préfixe tiré de `path-prefix`, ou à défaut du nom de la classe `main` en minuscules).
 
-<pre>
-	{
-		"location": "/actualites",
-		"proxy_pass": "http://localhost:8022"
-	}
-</pre>
-
-Déclarer l'application dans la liste des widgets :
-
-<pre>
-	{
-		"name": "actualites",
-		"path": "/actualites/public/template/last-infos-widget.html",
-		"js": "/actualites/public/js/last-infos-widget.js",
-		"i18n": "/actualites/i18n"
-	}
-</pre>
+Le widget `last-infos-widget` n'a plus à être déclaré dans la liste des widgets : au démarrage, le module enregistre automatiquement chaque dossier de `public/widgets/` (`StartupUtils.loadWidgets` de web-utils), ici `backend/src/main/resources/public/widgets/last-infos-widget/` (html, js et i18n).
 
 # Présentation du module
 
