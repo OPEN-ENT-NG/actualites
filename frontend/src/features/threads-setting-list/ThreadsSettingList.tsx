@@ -46,7 +46,7 @@ export function ThreadsSettingList() {
   }
   return (
     <Flex direction="column" gap="16" className="w-100 pb-40 pb-lg-0">
-      <Flex justify="center" className="mb-32">
+      <Flex justify="center" className="mb-md-32">
         <SearchBar
           data-testid="admin-thread-search-input"
           className="col-12 col-lg-8"
@@ -67,8 +67,9 @@ export function ThreadsSettingList() {
           {t('actualites.threadsSetting.info.description')}
         </>
       </Alert>
-      <Flex align="center" justify="between" className="px-8 px-lg-12">
+      <Flex className="flex-column flex-md-row align-items-md-center justify-content-md-between gap-8 gap-md-0 px-md-8 px-lg-12">
         <SegmentedControl
+          className="threads-setting-filters"
           options={threadsFilterOptions}
           value={threadsFilter}
           variant="ghost"
@@ -76,30 +77,34 @@ export function ThreadsSettingList() {
           data-testid="threads-list-segmented"
         />
 
-        <Checkbox
-          label={t('actualites.threadsSetting.displayThreadAll')}
-          onChange={handleAllCheckedChange}
-          checked={checkAllStatus === 'all'}
-          indeterminate={checkAllStatus === 'indeterminate'}
-          data-testid="threads-list-check-all"
-        />
+        <div className="align-self-end align-self-md-auto">
+          <Checkbox
+            label={t('actualites.threadsSetting.displayThreadAll')}
+            onChange={handleAllCheckedChange}
+            checked={checkAllStatus === 'all'}
+            indeterminate={checkAllStatus === 'indeterminate'}
+            data-testid="threads-list-check-all"
+          />
+        </div>
       </Flex>
       <Divider className="m-0" />
-      {filteredList?.map((thread) => {
-        return (
-          <ThreadSetting
-            key={thread.id}
-            thread={thread}
-            threadInfosCount={getInfoCount(thread)}
-            checked={
-              visibledThreads ? visibledThreads.includes(thread.id) : true
-            }
-            onCheckedChange={(checked) =>
-              handleCheckedChange(thread.id, checked)
-            }
-          />
-        );
-      })}
+      {!!filteredList?.length && (
+        <Flex direction="column" className="gap-12 gap-md-16">
+          {filteredList.map((thread) => (
+            <ThreadSetting
+              key={thread.id}
+              thread={thread}
+              threadInfosCount={getInfoCount(thread)}
+              checked={
+                visibledThreads ? visibledThreads.includes(thread.id) : true
+              }
+              onCheckedChange={(checked) =>
+                handleCheckedChange(thread.id, checked)
+              }
+            />
+          ))}
+        </Flex>
+      )}
       {filteredList?.length === 0 && (
         <EmptyScreen
           imageSrc={illuEmptyAdminThreads}

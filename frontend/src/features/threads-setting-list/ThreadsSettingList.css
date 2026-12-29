@@ -1,3 +1,29 @@
 .thread:nth-child(odd) {
   background-color: var(--edifice-gray-200);
 }
+
+.thread-setting-content {
+  min-width: 0;
+}
+
+.threads-setting-filters .ant-segmented-item-selected {
+  font-weight: 700;
+}
+
+/* Below the md breakpoint, the filters scroll horizontally.
+   767.98px is Bootstrap's upper bound for "below md" (768px): it avoids
+   overlapping with min-width: 768px and covers fractional widths. */
+@media (max-width: 767.98px) {
+  .threads-setting-filters {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .threads-setting-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .threads-setting-filters .ant-segmented-item {
+    flex-shrink: 0;
+  }
+}

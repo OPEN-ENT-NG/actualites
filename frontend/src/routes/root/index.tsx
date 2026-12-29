@@ -14,6 +14,7 @@ import { IWebApp } from '@edifice.io/client';
 import clsx from 'clsx';
 import { existingActions } from '~/config';
 import { AdminNewThreadButton } from '~/features';
+import { useI18n } from '~/hooks/useI18n';
 import { useRouteType } from '~/hooks/useRouteType';
 import { useThreadsUserRights } from '~/hooks/useThreadsUserRights';
 import { useUserRights } from '~/hooks/useUserRights';
@@ -22,6 +23,7 @@ import { queryClient } from '~/providers';
 import { actionsQueryOptions } from '~/services/queries/actions';
 import { useActionUserRights } from '~/store';
 import { NewInfoButton } from './components/NewInfoButton';
+import './index.css';
 
 /** Check old format URL and redirect if needed */
 export const loader = async () => {
@@ -46,6 +48,7 @@ export const Root = () => {
   );
   const { canCreateThread } = useUserRights();
   const { lg } = useBreakpoint();
+  const { t } = useI18n();
 
   if (!init) return <LoadingScreen position={false} />;
 
@@ -58,17 +61,22 @@ export const Root = () => {
     <div
       className={clsx({
         'd-flex flex-column vh-100': lg && isListRoute,
+        'threads-setting-page': isParamRoute,
       })}
     >
       <Layout>
         <AppHeader>
-          <Breadcrumb app={(currentApp as IWebApp) ?? displayApp} />
-          {!isCreateRoute && (
+          <Breadcrumb
+            app={(currentApp as IWebApp) ?? displayApp}
+            name={
+              isParamRoute ? t('actualites.threadsSetting.title') : undefined
+            }
+          />
+          {!isCreateRoute && !isParamRoute && (
             <Flex fill align="center" justify="end">
               {isAdminRoute
                 ? canCreateThread && <AdminNewThreadButton />
-                : !isParamRoute &&
-                  canContributeOnOneThread && <NewInfoButton />}
+                : canContributeOnOneThread && <NewInfoButton />}
             </Flex>
           )}
         </AppHeader>
