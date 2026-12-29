@@ -72,12 +72,11 @@ export const Root = () => {
               isParamRoute ? t('actualites.threadsSetting.title') : undefined
             }
           />
-          {!isCreateRoute && (
+          {!isCreateRoute && !isParamRoute && (
             <Flex fill align="center" justify="end">
               {isAdminRoute
                 ? canCreateThread && <AdminNewThreadButton />
-                : !isParamRoute &&
-                  canContributeOnOneThread && <NewInfoButton />}
+                : canContributeOnOneThread && <NewInfoButton />}
             </Flex>
           )}
         </AppHeader>

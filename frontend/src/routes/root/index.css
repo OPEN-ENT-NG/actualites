@@ -3,6 +3,6 @@
    overlapping with min-width: 768px and covers fractional widths. */
 @media (max-width: 767.98px) {
   .threads-setting-page .breadcrumb .text-truncate {
-    white-space: normal !important;
+    white-space: normal;
   }
 }
