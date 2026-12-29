@@ -6,6 +6,10 @@
   min-width: 0;
 }
 
+.threads-setting-filters .ant-segmented-item-selected {
+  font-weight: 700;
+}
+
 /* Below the md breakpoint, the filters scroll horizontally */
 @media (max-width: 767.98px) {
   .threads-setting-filters {

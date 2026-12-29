@@ -148,12 +148,12 @@ export function useThreadSettingList() {
         value: ThreadsSettingFilter.ALL,
       },
       {
-        label: `${t('actualites.threadsSetting.segmented.displayed', { count: threadsFilterCount[ThreadsSettingFilter.DISPLAYED] })}`,
-        value: ThreadsSettingFilter.DISPLAYED,
-      },
-      {
         label: `${t('actualites.threadsSetting.segmented.hidden', { count: threadsFilterCount[ThreadsSettingFilter.HIDDEN] })}`,
         value: ThreadsSettingFilter.HIDDEN,
+      },
+      {
+        label: `${t('actualites.threadsSetting.segmented.displayed', { count: threadsFilterCount[ThreadsSettingFilter.DISPLAYED] })}`,
+        value: ThreadsSettingFilter.DISPLAYED,
       },
     ],
     [threadsFilterCount],
