@@ -105,6 +105,7 @@ export function ThreadSetting({
         <div className="align-self-end align-self-md-auto">
           <Checkbox
             label={t('actualites.threadsSetting.displayThread')}
+            aria-label={`${t('actualites.threadsSetting.displayThread')} : ${thread.title}`}
             onChange={handleCheckClick}
             checked={checked}
             data-testid={`thread-${thread.id}-checkbox`}
