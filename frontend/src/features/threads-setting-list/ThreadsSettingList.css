@@ -1,3 +1,23 @@
 .thread:nth-child(odd) {
   background-color: var(--edifice-gray-200);
 }
+
+.thread-setting-content {
+  min-width: 0;
+}
+
+/* Below the md breakpoint, the filters scroll horizontally */
+@media (max-width: 767.98px) {
+  .threads-setting-filters {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .threads-setting-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .threads-setting-filters .ant-segmented-item {
+    flex-shrink: 0;
+  }
+}
