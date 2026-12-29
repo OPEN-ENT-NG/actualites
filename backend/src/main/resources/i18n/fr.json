@@ -188,5 +188,6 @@
   "actualites.threadsSetting.segmented.all": "Tous les fils [[count]]",
   "actualites.threadsSetting.segmented.displayed": "Fils affichés [[count]]",
   "actualites.threadsSetting.segmented.hidden": "Fils masqués [[count]]",
-  "actualites.threadsSetting.success": "Vos préférences ont été enregistrées avec succès."
+  "actualites.threadsSetting.success": "Vos préférences ont été enregistrées avec succès.",
+  "actualites.threadsSetting.title": "Personnaliser mon affichage des fils"
 }

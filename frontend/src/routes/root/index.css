@@ -1,0 +1,6 @@
+/* Below the md breakpoint, the page title wraps instead of being truncated */
+@media (max-width: 767.98px) {
+  .threads-setting-page .breadcrumb .text-truncate {
+    white-space: normal !important;
+  }
+}
